@@ -1,0 +1,16 @@
+//home.page.html
+<ion-header [translucent]="true"> 
+  <ion-toolbar color="secondary"> 
+    <ion-title> 
+      Home Page 
+    </ion-title> 
+  </ion-toolbar> 
+</ion-header> 
+
+<ion-content [fullscreen]="true"> 
+  <div> 
+    <br><br> 
+    <p>This is my first ionic page</p> 
+    <p>Hello World</p> 
+  </div> 
+</ion-content>

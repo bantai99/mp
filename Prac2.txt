@@ -1,0 +1,140 @@
+//To create a user login form with fields (name, age, email, username, password) and validate 
+login credentials, displaying “Login Successful” on another page. Also, to implement a 
+counter button. 
+
+
+
+
+//app-routing.module.ts
+import { NgModule } from '@angular/core';
+import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+
+const routes: Routes = [
+  {
+    path: 'home',
+    loadChildren: () => import('./home/home.module').then(m => m.HomePageModule)
+  },
+  {
+    path: '',
+    redirectTo: 'home',
+    pathMatch: 'full'
+  },
+  {
+    path: 'details',
+    loadChildren: () => import('./details/details.module').then(m => m.DetailsPageModule)
+  },
+];
+
+@NgModule({
+  imports: [
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+  ],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}
+
+
+
+
+
+//home.page.html
+<ion-header [translucent]="true"> 
+  <ion-toolbar> 
+    <ion-title> Home Page </ion-title> 
+  </ion-toolbar> 
+</ion-header> 
+
+<ion-content [fullscreen]="true" class="ion-padding"> 
+  <form (ngSubmit)="goToDetails()"> 
+    <ion-item> 
+      <ion-label position="floating">Name</ion-label> 
+      <ion-input type="text" [(ngModel)]="user.name" name="name" required></ion-input> 
+    </ion-item> 
+
+    <ion-item> 
+      <ion-label position="floating">Email</ion-label> 
+      <ion-input type="email" [(ngModel)]="user.email" name="email" required></ion-input> 
+    </ion-item> 
+
+    <ion-button expand="block" type="submit" class="ion-margin-top"> 
+      Submit 
+    </ion-button> 
+  </form> 
+</ion-content>
+
+
+
+
+
+
+//home.page.ts
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.page.html',
+  styleUrls: ['./home.page.scss'],
+})
+export class HomePage {
+  user = { name: '', email: '' };
+
+  constructor(private router: Router) {}
+
+  goToDetails() {
+    this.router.navigate(['/details'], { queryParams: this.user });
+  }
+}
+
+
+
+
+
+
+
+//details.page.html
+<ion-header [translucent]="true"> 
+  <ion-toolbar> 
+    <ion-title> Details Page </ion-title> 
+  </ion-toolbar> 
+</ion-header> 
+
+<ion-content class="ion-padding"> 
+  <ion-card> 
+    <ion-card-header> 
+      <ion-card-title>User Information</ion-card-title> 
+    </ion-card-header> 
+    <ion-card-content> 
+      <p><strong>Name:</strong> {{ user.name }}</p> 
+      <p><strong>Email:</strong> {{ user.email }}</p> 
+    </ion-card-content> 
+  </ion-card> 
+
+  <ion-button expand="block" routerLink="/home"> 
+    Back 
+  </ion-button> 
+</ion-content>
+
+
+
+
+
+//details.page.ts
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+  selector: 'app-details',
+  templateUrl: './details.page.html',
+  styleUrls: ['./details.page.scss'],
+})
+export class DetailsPage {
+  user = { name: '', email: '' };
+
+  constructor(private route: ActivatedRoute) {
+    this.route.queryParams.subscribe(params => {
+      this.user.name = params['name'];
+      this.user.email = params['email'];
+    });
+  }
+}

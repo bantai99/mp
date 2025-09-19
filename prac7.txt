@@ -1,0 +1,128 @@
+//Write  an android program to demonstrate Intent that is moving from 
+one page to another 
+
+
+
+//MainActivity.java
+package com.example.intentpractical; 
+ 
+import android.os.Bundle; 
+import androidx.appcompat.app.AppCompatActivity; 
+import android.content.Intent; 
+import android.widget.Button; 
+ 
+public class MainActivity extends AppCompatActivity { 
+    @Override   // <-- you missed @ here (you wrote just Override) 
+    protected void onCreate(Bundle savedInstanceState) { 
+        super.onCreate(savedInstanceState); 
+        setContentView(R.layout.activity_main); 
+        Button btnNext = findViewById(R.id.btnNext); 
+        btnNext.setOnClickListener(v -> { 
+            // Intent to move to SecondActivity 
+            Intent i = new Intent(MainActivity.this, Secondactivity.class); 
+            startActivity(i); 
+        });  }}
+
+
+
+//Secondactivity.java 
+package com.example.intentpractical; 
+ 
+import androidx.appcompat.app.AppCompatActivity; 
+import android.content.Intent; 
+import android.os.Bundle; 
+import android.widget.Button; 
+ 
+public class Secondactivity extends AppCompatActivity {   // class name corrected 
+    @Override 
+    protected void onCreate(Bundle savedInstanceState) { 
+        super.onCreate(savedInstanceState); 
+        setContentView(R.layout.second_activity_main); 
+        Button btnBack = findViewById(R.id.btnBack); 
+        btnBack.setOnClickListener(v -> { 
+            // Go back to MainActivity 
+            Intent i = new Intent(Secondactivity.this, MainActivity.class); 
+            startActivity(i);  // corrected (you had MainActivity(i) which is wrong) 
+            finish();          // closes SecondActivity  }); }} 
+
+
+
+//activity_main.xml 
+<?xml version="1.0" encoding="utf-8"?> 
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" 
+    android:layout_width="match_parent" 
+    android:layout_height="match_parent" 
+    android:gravity="center" 
+    android:orientation="vertical"> 
+ 
+    <TextView 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:text="Welcome to My Page" 
+        android:textSize="24sp" 
+        android:textColor="@android:color/black" /> 
+ 
+    <Button 
+        android:id="@+id/btnNext" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:text="Go to Next Page" 
+        android:layout_marginTop="20dp"/> 
+</LinearLayout>
+
+
+
+
+
+//Second_activity_main.xml
+<?xml version="1.0" encoding="utf-8"?> 
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" 
+    android:layout_height="match_parent" 
+    android:gravity="center" 
+    android:orientation="vertical"> 
+ 
+    <TextView 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:text="Welcome to Next Page" 
+        android:textSize="24sp" 
+        android:textColor="@android:color/black" /> 
+    <Button 
+        android:id="@+id/btnBack" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:text="Go Back" 
+        android:layout_marginTop="20dp"/> 
+</LinearLayout> 
+
+
+
+
+
+
+
+
+//AndroidManifest.xml 
+<?xml version="1.0" encoding="utf-8"?> 
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"> 
+   <application 
+        android:allowBackup="true" 
+        android:icon="@mipmap/ic_launcher" 
+        android:label="@string/app_name" 
+        android:roundIcon="@mipmap/ic_launcher_round" 
+        android:supportsRtl="true" 
+        android:theme="@style/Theme.IntentPractical"> 
+        <!-- First screen (MainActivity) --> 
+        <activity 
+            android:name=".MainActivity" 
+            android:exported="true">   <!-- 👈 REQUIRED for Android 12+ --> 
+            <intent-filter> 
+                <action android:name="android.intent.action.MAIN"/> 
+                <category android:name="android.intent.category.LAUNCHER"/> 
+            </intent-filter> 
+        </activity> 
+        <!-- Second screen --> 
+        <activity android:name=".Secondactivity" /> 
+    </application> 
+</manifest> 

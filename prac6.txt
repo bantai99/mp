@@ -1,0 +1,102 @@
+//Write  an android program to demonstrate Linear and Relative Layout 
+(Relative inside Linear) 
+
+
+//MainActivity.java
+package com.example.relativelayoutpractical; 
+ 
+import androidx.appcompat.app.AppCompatActivity; 
+import android.os.Bundle; 
+import android.widget.Button; 
+import android.widget.Toast; 
+ 
+public class MainActivity extends AppCompatActivity { 
+    @Override 
+    protected void onCreate(Bundle savedInstanceState) { 
+        super.onCreate(savedInstanceState); 
+        setContentView(R.layout.activity_main); 
+ 
+        Button btnTop = findViewById(R.id.btnTop); 
+        Button btnBottom = findViewById(R.id.btnBottom); 
+        Button btnLeft = findViewById(R.id.btnLeft); 
+        Button btnRight = findViewById(R.id.btnRight);
+         btnTop.setOnClickListener(v -> Toast.makeText(this, "Top Button Clicked", 
+Toast.LENGTH_SHORT).show()); 
+        btnBottom.setOnClickListener(v -> Toast.makeText(this, "Bottom Button Clicked", 
+Toast.LENGTH_SHORT).show()); 
+        btnLeft.setOnClickListener(v -> Toast.makeText(this, "Left Button Clicked", 
+Toast.LENGTH_SHORT).show()); 
+        btnRight.setOnClickListener(v -> Toast.makeText(this, "Right Button Clicked", 
+Toast.LENGTH_SHORT).show()); 
+    } 
+}
+
+
+
+
+//activity_main.xml
+<?xml version="1.0" encoding="utf-8"?> 
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android" 
+    xmlns:tools="http://schemas.android.com/tools" 
+    xmlns:app="http://schemas.android.com/apk/res-auto" 
+    android:id="@+id/main" 
+    android:layout_width="match_parent" 
+    android:layout_height="match_parent" 
+    tools:context=".MainActivity"> 
+ 
+    <LinearLayout 
+        android:id="@+id/rootlinear" 
+        android:layout_width="match_parent" 
+        android:layout_height="match_parent" 
+        android:orientation="vertical" 
+        tools:layout_editor_absoluteX="1dp" 
+        tools:layout_editor_absoluteY="1dp" 
+        android:padding="16dp"> 
+ 
+        <TextView 
+            android:id="@+id/tvLinear" 
+            android:layout_width="wrap_content" 
+            android:layout_height="wrap_content" 
+            android:layout_marginBottom="20dp"
+    android:text="              LinearLayout                         " 
+            android:textSize="30sp" /> 
+ 
+        <RelativeLayout 
+            android:id="@+id/relativeBox" 
+            android:layout_width="match_parent" 
+            android:layout_height="200dp" 
+            android:layout_marginBottom="16dp" 
+            android:background="#E0E0E0"> 
+ 
+            <Button 
+                android:id="@+id/btnTop" 
+                android:layout_width="wrap_content" 
+                android:layout_height="wrap_content" 
+                android:layout_alignParentTop="true" 
+                android:layout_centerHorizontal="true" 
+                android:text="Top " /> 
+            <Button 
+                android:id="@+id/btnBottom" 
+                android:layout_width="wrap_content" 
+                android:layout_height="wrap_content" 
+                android:layout_alignParentBottom="true" 
+                android:layout_centerHorizontal="true" 
+                android:text="Bottom" /> 
+            <Button 
+                android:id="@+id/btnLeft" 
+                android:layout_width="wrap_content" 
+                android:layout_height="wrap_content" 
+                android:layout_alignParentStart="true" 
+                android:layout_centerVertical="true" 
+                android:text="Left" / 
+            <Button 
+                android:id="@+id/btnRight" 
+                android:layout_width="wrap_content" 
+                android:layout_height="wrap_content" 
+                android:layout_alignParentEnd="true" 
+                android:layout_centerVertical="true" 
+                android:text="Right" /> 
+        </RelativeLayout> 
+    </LinearLayout> 
+</androidx.constraintlayout.widget.ConstraintLayout>
